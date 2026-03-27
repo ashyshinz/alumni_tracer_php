@@ -4,8 +4,8 @@ header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 header("Content-Type: application/json");
 
-// 1. Connection (Ensuring Port 3307 is used as per your setup)
-$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3307);
+// 1. Connection (Ensuring Port 3306 is used as per your setup)
+$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3306);
 
 if ($conn->connect_error) {
     echo json_encode(["status" => "error", "message" => "Connection failed: " . $conn->connect_error]);

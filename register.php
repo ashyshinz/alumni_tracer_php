@@ -8,37 +8,52 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') { exit; }
 header("Content-Type: application/json");
 include "db.php";
 
-$data = json_decode(file_get_contents("php://input"), true);
+// 1. Read the input stream
+$json = file_get_contents("php://input");
 
-if (!$data || !isset($data['name']) || !isset($data['email']) || !isset($data['password']) 
-    || !isset($data['program']) || !isset($data['year_graduated'])) {
-    
+// 2. Decode the JSON (Only do this once!)
+$data = json_decode($json, true);
+
+// 3. Extract fields safely
+$name     = trim($data['name'] ?? '');
+$email    = trim($data['email'] ?? '');
+$password = $data['password'] ?? '';
+$program  = trim($data['program'] ?? '');
+$year     = trim($data['year_graduated'] ?? '');
+
+// Validate all fields
+if (empty($name) || empty($email) || empty($password) || empty($program) || empty($year)) {
     echo json_encode(["status" => "error", "message" => "Missing fields"]);
     exit;
 }
-
-$name = trim($data['name']);
-$email = trim($data['email']);
-$password = $data['password']; // Plain text
-$program = trim($data['program']);
-$year = trim($data['year_graduated']);
 
 // Check if email already exists
 $check = $conn->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
 $check->bind_param("s", $email);
 $check->execute();
-if ($check->get_result()->num_rows > 0) {
+$result = $check->get_result();
+
+if ($result->num_rows > 0) {
     echo json_encode(["status" => "error", "message" => "Email already registered"]);
     exit;
 }
 
 // Insert new user as 'pending'
-$insert = $conn->prepare("INSERT INTO users (name, email, password, program, year_graduated, status, role) VALUES (?, ?, ?, ?, ?, 'pending', 'alumni')");
+$insert = $conn->prepare(
+    "INSERT INTO users (name, email, password, program, year_graduated, status, role) VALUES (?, ?, ?, ?, ?, 'pending', 'alumni')"
+);
 $insert->bind_param("sssss", $name, $email, $password, $program, $year);
 
 if ($insert->execute()) {
-    echo json_encode(["status" => "success", "message" => "Registration successful. Wait for approval."]);
+    echo json_encode([
+        "status" => "success",
+        "message" => "Registration successful. Wait for admin approval.",
+        "userId" => $insert->insert_id,
+        "role" => "alumni"
+    ]);
 } else {
-    echo json_encode(["status" => "error", "message" => "Database error"]);
+    echo json_encode(["status" => "error", "message" => "Database error: " . $conn->error]);
 }
+
+$conn->close();
 ?>

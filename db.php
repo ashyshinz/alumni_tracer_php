@@ -13,7 +13,7 @@ $host = "localhost";
 $user = "root";
 $password = "";
 $database = "alumni_tracer"; // 👉 change if your DB name is different
-$port = 3307; // ✅ your MySQL port
+$port = 3306; // ✅ your MySQL port
 
 $conn = mysqli_connect($host, $user, $password, $database, $port);
 

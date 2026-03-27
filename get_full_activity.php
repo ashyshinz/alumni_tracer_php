@@ -2,8 +2,8 @@
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json");
 
-// Adjust port 3307/3306 as needed for your specific XAMPP setup
-$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3307);
+// Adjust port 3306/3306 as needed for your specific XAMPP setup
+$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3306);
 
 if ($conn->connect_error) {
     die(json_encode(["error" => "Connection failed: " . $conn->connect_error]));

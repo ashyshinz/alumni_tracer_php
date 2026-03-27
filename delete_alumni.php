@@ -3,7 +3,7 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json");
 
 // Update these to match your DB settings
-$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3307);
+$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3306);
 
 if ($conn->connect_error) {
     echo json_encode(["success" => false, "message" => "Connection failed"]);

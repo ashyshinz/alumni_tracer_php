@@ -2,8 +2,8 @@
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
-// Use port 3307 as seen in your phpMyAdmin screenshot
-$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3307); 
+// Use port 3306 as seen in your phpMyAdmin screenshot
+$conn = new mysqli("localhost", "root", "", "alumni_tracer", 3306); 
 
 if ($conn->connect_error) {
     echo json_encode(["error" => "Connection failed"]);
